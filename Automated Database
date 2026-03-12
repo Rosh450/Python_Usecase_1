@@ -1,0 +1,28 @@
+1. Automated Database Backup to Cloud
+Use case: Automatically backup database and upload it to cloud storage.
+Example:
+A company schedules a Python script daily to backup the production database and upload it to cloud.
+How it works
+Python connects to database.
+Dumps data into a .sql or .csv file.
+Uploads file to cloud storage.
+Technologies
+Python
+MySQL / PostgreSQL
+Amazon Web Services S3
+Cron / Scheduler
+
+Example Code
+Python
+Copy code
+import os
+import boto3
+ 
+# backup database
+os.system("mysqldump -u root -p123 dbname > backup.sql")
+ 
+# upload to AWS S3
+s3 = boto3.client('s3')
+s3.upload_file('backup.sql', 'my-backup-bucket', 'backup.sql')
+ 
+print("Backup uploaded to S3")
